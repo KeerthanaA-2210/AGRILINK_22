@@ -1,0 +1,13 @@
+AgriLink - Ragi image only
+
+1. Replaced the Ragi crop image with the supplied ragi (finger millet) photograph.
+   - New file: static/images/ragi.jpg (the supplied photo, 474x321, saved as an optimised JPEG: 42 KB instead of 267 KB).
+   - app.py: the Ragi entry in CROPS now points to /static/images/ragi.jpg (was /static/images/ragi.svg).
+   - The old placeholder static/images/ragi.svg was removed because nothing used it any more.
+2. Logo on Render: no code change was needed. The header logo already uses url_for('static', filename='agrilink-mark.png'),
+   a root-relative address that works behind Render's HTTPS address. Verified by running the app with
+   "gunicorn app:app" (as Render does) from a different working folder: /static/agrilink-mark.png and
+   /static/images/ragi.jpg both returned 200 with the correct image types, and the logo loaded in a browser.
+   Make sure the static/ folder is committed to your GitHub repository (not ignored), and keep the file name
+   agrilink-mark.png exactly (Render's Linux servers treat upper and lower case as different).
+Nothing else was changed.

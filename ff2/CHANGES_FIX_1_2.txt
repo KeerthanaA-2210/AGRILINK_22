@@ -1,0 +1,14 @@
+Fixes applied to AgriLink_Final_Fixed (only these two, nothing else changed)
+
+1. Offer acceptance (app.py, offer_action)
+   - The quantity check compared the offer's quantity with itself because the offer and the lot both have a "quantity" column. It now reads the lot's quantity and reserved quantity (lot_quantity, lot_reserved).
+   - Before: after accepting one offer on a lot, no further offer could be accepted even when quantity remained; accepting a large offer also rejected other offers that still fitted.
+   - Now: offers are accepted while they fit in the remaining quantity; only pending offers larger than what remains are rejected automatically; a lot can be filled exactly, and never oversold.
+
+2. Unusual prices in Smart Market Recommendation (app.py, recommendations + template)
+   - A market whose price is more than 1.5x the median of the compared markets (needs 4+ markets) is labelled "check price" and is NOT chosen as the recommendation.
+   - The page explains which market was left out, its price versus the usual price, and how much more the farmer would keep if that price is correct.
+   - In the supplied data this affects Nanjangud APMC (tomato Rs 4,166 vs median Rs 2,000; also potato).
+
+New file: test_fixes.py  (python test_fixes.py -> 13 of 13 checks passed)
+Not changed: database (still contains demo data and one real-looking account: remove before sharing), CSRF, login limits, stage permissions, 7-day data-freshness rule.

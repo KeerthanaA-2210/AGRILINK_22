@@ -1,0 +1,25 @@
+AgriLink final audit and corrections
+
+Applied corrections:
+1. Fixed buyer dashboard COUNT query handling: sqlite3.Row is now accessed by column name, not [0]['n'].
+2. Improved collapsed desktop sidebar: grouped submenu flyouts remain reachable on hover/focus, and keyboard focus can open them. Existing mobile drawer behaviour retained.
+3. Improved market recommendation comparability: latest records are grouped by market + variety + grade; ranking only uses a variety/grade combination represented in at least two markets. No winner is generated when there is no like-for-like comparison.
+4. Added an explicit comparison-basis explanation to the recommendation page.
+5. Removed the predictable production fallback secret. Production deployments must set SECRET_KEY; local development retains a clearly-labelled development-only fallback. Added configurable COOKIE_SECURE=true for HTTPS deployments.
+
+Checks performed:
+- Python syntax compilation passed.
+- ZIP archive integrity passed after packaging.
+- Source inspection confirms both buyer dashboard count expressions use named sqlite row access.
+- Recommendation grouping logic reviewed and compiled.
+- Existing 410-row CSV retained.
+- Existing bundled database retained; migrations remain additive.
+
+Not verified in this environment:
+- Full Flask server/browser run: Flask could not be installed because package repository access was unavailable.
+- Live data.gov.in API access and refresh.
+- Real carrier road distances / transport quotations.
+- End-to-end farmer, buyer and admin transaction journeys.
+
+Deployment note:
+Set SECRET_KEY to a long random secret in Render/environment settings. Set COOKIE_SECURE=true only when serving over HTTPS. Back up agrilink.db before replacing any existing database. The supplied mandi CSV is a one-day snapshot, not live data.

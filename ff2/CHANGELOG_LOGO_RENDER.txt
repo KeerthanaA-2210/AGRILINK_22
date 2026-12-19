@@ -1,0 +1,12 @@
+AgriLink - Logo fix for Render
+
+Problem: the logo was loaded from the static/ folder (/static/agrilink-mark.png). If that folder is missing or not
+served on the host (for example it was not uploaded to GitHub), the logo does not show. There was also no tab icon.
+
+Fix (app.py only):
+1. The logo is now served by the app itself at /brand-logo.png (a 128px copy of agrilink-mark.png stored inside app.py),
+   so it works even if the static folder is not deployed.
+2. Both logo spots (page header and splash page) now use /brand-logo.png?v=3 (a root-relative address).
+3. Added a browser tab icon (favicon) using the same logo; /favicon.ico is also served.
+static/agrilink-mark.png and static/images/ragi.jpg are unchanged. Other images still need the static/ folder,
+so upload the whole static/ folder to GitHub. Nothing else was changed.

@@ -1,0 +1,9 @@
+AgriLink language and header correction
+
+- Removed the Google Website Translator widget, script, and googtrans cookie logic.
+- Added a local English/Kannada interface dictionary and language preference persistence in the browser.
+- Language changes now replace the original English text deterministically; switching back to English restores the original text, avoiding repeated translation and duplicate text.
+- Added translations for the primary sidebar groups and navigation labels.
+- Protected the AgriLink brand area and adjusted header spacing/responsive layout so the leftmost menu toggle does not overlap the brand.
+
+Limitations: this is an in-app interface dictionary, not machine translation of every dynamic user-generated value or every long explanatory paragraph. Unmapped content remains in its original language rather than being sent to Google Translate. No application data, database schema, routes, or transaction logic were intentionally changed.

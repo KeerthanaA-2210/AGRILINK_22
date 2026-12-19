@@ -1,0 +1,12 @@
+AgriLink – Full Kannada interface localization
+
+- Expanded the in-app Kannada translation dictionary to cover Farmer, Buyer and Admin screens.
+- Added Kannada translations for page titles, descriptions, navigation groups, form labels, placeholders, buttons, table headings, empty states, status text, alerts, validation messages and help text.
+- Added Kannada display names for the 96 commodity names present in the supplied Karnataka mandi CSV and the 28 Karnataka districts represented in that dataset.
+- Added translation for common dynamic dashboard, transaction, API refresh and form feedback messages.
+- Preserved numeric values, dates, prices, currency symbols and standard measurement abbreviations.
+- Preserved AgriLink branding, personal names, market/APMC names, source names and user-entered free-text content.
+- Kept the in-app language switch; did not reintroduce Google Website Translator or its floating toolbar.
+- English mode restores the original text from the original text nodes.
+
+Validation performed on this package: Python syntax compilation, Jinja template compilation, JavaScript syntax checks, CSV/SQLite package integrity and ZIP integrity. Full live browser/role integration testing still requires running the app with its dependencies installed.

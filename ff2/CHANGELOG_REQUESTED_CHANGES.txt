@@ -1,0 +1,8 @@
+AgriLink – Requested changes only
+
+1. Removed the visible demo-credentials disclosure from the login page. Existing seeded demo users and their stored passwords were not deleted or modified.
+2. Kept the existing registration and admin-approval workflow. Server-side registration validates a basic email format, name, Farmer/Buyer role, and minimum 8-character password. New registrations remain pending until an admin approves them.
+3. Added a responsive welcome/splash page at the public home route. Its sign-in and create-account links lead to the existing /login and /register routes. Authenticated users still go directly to their dashboard from /.
+4. Replaced only the Paddy crop image URL with a paddy/rice-field photograph.
+
+No dashboard, marketplace, offer, transaction, translation, database seed, or navigation workflow was intentionally changed.

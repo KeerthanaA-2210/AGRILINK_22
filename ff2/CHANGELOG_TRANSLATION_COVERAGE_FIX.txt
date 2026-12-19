@@ -1,0 +1,10 @@
+AgriLink translation coverage correction
+
+- Preserved the existing application pages, layout, styling, routes, database and datasets.
+- Expanded the centralized Kannada dictionary with additional farmer, buyer, admin, market, offer, transaction, FPO, alert, sales-history and transport labels/messages.
+- Improved translation of dynamically inserted text and supported accessibility attributes.
+- Added safe handling so text entered by users in text fields is not automatically rewritten.
+- English/Kannada switching restores the original English text.
+- Numbers, prices, dates and user-entered names/notes are not translated unless they match a known interface phrase.
+
+Limitation: new interface phrases still need a Kannada entry in translations.py. The app does not use an external automatic translation service. Please review Kannada wording with a fluent speaker before public deployment.

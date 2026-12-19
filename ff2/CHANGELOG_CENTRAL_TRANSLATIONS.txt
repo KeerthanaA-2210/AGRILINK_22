@@ -1,0 +1,8 @@
+CENTRALIZED TRANSLATION UPDATE
+
+- Moved the existing 610 Kannada phrase mappings out of app.py into translations.py.
+- Flask exposes a shared t(key) helper and the central Kannada dictionary to every rendered page.
+- The existing language switch now also stores the selection in the Flask session.
+- Existing client-side translation behavior and UI structure are retained.
+- Future interface phrases should be added once to TRANSLATIONS["kn"] in translations.py; Jinja templates may use {{ t('English phrase') }}.
+- Unknown text falls back to its original English phrase; arbitrary user-generated text is not automatically translated.

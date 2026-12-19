@@ -1,0 +1,11 @@
+AgriLink navigation and recommendation usability update
+
+1. Sidebar toggle is fixed at the top-left of the header with a high stacking order so it remains visible when the sidebar is collapsed or the page is scrolled.
+2. Navigation icon spans are marked not to be translated, reducing duplicated emoji/icon rendering when browser translation is enabled.
+3. Smart Market Recommendation no longer asks farmers to type transport and handling costs separately for every market.
+4. Farmer enters origin district, one transport rate per quintal per km, one storage/handling rate per quintal, and an approximate local-market distance once. AgriLink estimates market-wise transport from district-centre coordinates for other districts.
+5. Distance estimates are explicitly approximate straight-line distance multiplied by an indicative road factor; they are not live road directions or carrier quotes. Same-district market distance is entered by the farmer.
+6. No default transport or handling rates are invented. The farmer must enter their own rates. Markets without supported district mapping are excluded from ranking and shown as an accuracy warning.
+7. A best market is highlighted only when at least two eligible markets have observations dated within the last seven days.
+
+Important: The market dataset remains a dated snapshot. Confirm the current market price, actual road distance, transport quote, quality, fees and buyer terms before travelling or selling.

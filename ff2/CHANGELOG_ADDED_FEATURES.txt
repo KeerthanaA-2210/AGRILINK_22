@@ -1,0 +1,18 @@
+AgriLink additional farmer features
+
+1. Smart market comparison now displays minimum, modal and maximum prices and a “Why this market?” explanation showing the estimated net value and entered costs.
+2. Price alerts let farmers set above/below modal-price thresholds for a crop and optional district. Alerts are evaluated against the latest stored observation per market when the page is opened. No SMS/push/background notifications are included.
+3. Produce lots now support variety, harvest date, expected delivery date, packaging and an optional public photo URL.
+4. Sales history lists completed offers, quantity, agreed rate and recorded sale value; completion timestamps are stored for new completions. It is not proof of payment.
+5. Transport estimator calculates cost from farmer-entered one-way distance, rate per vehicle-km, number of trips and handling. No route or carrier API is used.
+6. New farmer navigation and feature pages include Kannada labels/text. The later language/header correction removes Google Website Translator and adds a limited in-app English/Kannada interface dictionary; unmapped content remains in its original language.
+
+Existing app workflows and the bundled Karnataka mandi CSV are retained.
+
+Startup fix: moved the Jinja DictLoader registration below all template definitions so the price-alert, sales-history and transport-estimator templates exist before registration.
+
+HOTFIX — SALES HISTORY DATABASE MIGRATION
+- Added a safe startup migration for legacy databases missing offers.created_at.
+- Retained the existing completed_at migration.
+- Preserved existing users, listings, offers and transaction records.
+- Validated the Sales History SQL query against the bundled SQLite database.
